@@ -44,7 +44,7 @@ const FinalCTASection = () => {
           </button>
 
           <p className="mt-6 text-muted-foreground text-sm">
-            Trusted by mechanics and DIY enthusiasts • 100 years in auto parts
+            Trusted by mechanics and DIY enthusiasts • 36 years in auto parts
           </p>
         </motion.div>
       </div>

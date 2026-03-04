@@ -10,7 +10,7 @@ const HeroSection = () => {
         <img
           src={heroBanner}
           alt="Auto parts explosion from vehicle"
-          className="w-full h-full object-cover opacity-40"
+          className="w-full h-full object-cover"
           loading="eager"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
@@ -66,7 +66,7 @@ const HeroSection = () => {
             { value: "10,000+", label: "Parts SKUs" },
             { value: "100%", label: "Fitment Guarantee" },
             { value: "4.8/5", label: "Star Rating" },
-            { value: "100yrs", label: "In Auto Parts" },
+            { value: "36yrs", label: "In Auto Parts" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <p className="font-display text-3xl md:text-4xl text-gradient-fire">

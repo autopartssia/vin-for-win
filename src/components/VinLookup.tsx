@@ -13,19 +13,197 @@ interface VehicleData {
   productionDateRange: string;
 }
 
-const mockDecode = (vin: string): VehicleData => ({
-  make: "Toyota",
-  model: "Camry",
-  year: "2021",
-  bodyType: "Sedan",
-  engineDisplacement: "2.5L 4-Cylinder",
-  transmissionType: "8-Speed Automatic",
-  trimLevel: "SE",
-  productionDateRange: "2020–2021",
-});
+type NTHCANotApplicable = "Not Applicable"
+type VINShort = string
+interface NTHSAResult {
+  "ABS": string,
+  "ActiveSafetySysNote": string,
+  "AdaptiveCruiseControl": string,
+  "AdaptiveDrivingBeam": string,
+  "AdaptiveHeadlights": string,
+  "AdditionalErrorText": string,
+  "AirBagLocCurtain": string,
+  "AirBagLocFront": string,
+  "AirBagLocKnee": string,
+  "AirBagLocSeatCushion": string,
+  "AirBagLocSide": string,
+  "AutoReverseSystem": string,
+  "AutomaticPedestrianAlertingSound": string,
+  "AxleConfiguration": string,
+  "Axles": string,
+  "BasePrice": string,
+  "BatteryA": string,
+  "BatteryA_to": string,
+  "BatteryCells": string,
+  "BatteryInfo": string,
+  "BatteryKWh": string,
+  "BatteryKWh_to": string,
+  "BatteryModules": string,
+  "BatteryPacks": string,
+  "BatteryType": string,
+  "BatteryV": string,
+  "BatteryV_to": string,
+  "BedLengthIN": string,
+  "BedType": string | NTHCANotApplicable,
+  "BlindSpotIntervention": string,
+  "BlindSpotMon": string,
+  "BodyCabType": string | NTHCANotApplicable,
+  "BodyClass": string,
+  "BrakeSystemDesc": string,
+  "BrakeSystemType": string,
+  "BusFloorConfigType": string | NTHCANotApplicable,
+  "BusLength": string,
+  "BusType": string | NTHCANotApplicable,
+  "CAN_AACN": string,
+  "CIB": string,
+  "CashForClunkers": string,
+  "ChargerLevel": string,
+  "ChargerPowerKW": string,
+  "CombinedBrakingSystem": string,
+  "CoolingType": string,
+  "CurbWeightLB": string,
+  "CustomMotorcycleType": string,
+  "DaytimeRunningLight": string,
+  "DestinationMarket": string,
+  "DisplacementCC": string,
+  "DisplacementCI": string,
+  "DisplacementL": string,
+  "Doors": string,
+  "DriveType": string,
+  "DriverAssist": string,
+  "DynamicBrakeSupport": string,
+  "EDR": string,
+  "ESC": string,
+  "EVDriveUnit": string,
+  "ElectrificationLevel": string,
+  "EngineConfiguration": string,
+  "EngineCycles": string,
+  "EngineCylinders": string,
+  "EngineHP": string,
+  "EngineHP_to": string,
+  "EngineKW": string,
+  "EngineManufacturer": string,
+  "EngineModel": string,
+  "EntertainmentSystem": string,
+  "ErrorCode": string,
+  "ErrorText": string,
+  "ForwardCollisionWarning": string,
+  "FuelInjectionType": string,
+  "FuelTankMaterial": string,
+  "FuelTankType": string,
+  "FuelTypePrimary": string,
+  "FuelTypeSecondary": string,
+  "GCWR": string,
+  "GCWR_to": string,
+  "GVWR": string,
+  "GVWR_to": string,
+  "KeylessIgnition": string,
+  "LaneCenteringAssistance": string,
+  "LaneDepartureWarning": string,
+  "LaneKeepSystem": string,
+  "LowerBeamHeadlampLightSource": string,
+  "Make": string,
+  "MakeID": string,
+  "Manufacturer": string,
+  "ManufacturerId": string,
+  "Model": string,
+  "ModelID": string,
+  "ModelYear": string,
+  "MotorcycleChassisType": string | NTHCANotApplicable,
+  "MotorcycleSuspensionType": string | NTHCANotApplicable,
+  "NCSABodyType": string,
+  "NCSAMake": string,
+  "NCSAMapExcApprovedBy": string,
+  "NCSAMapExcApprovedOn": string,
+  "NCSAMappingException": string,
+  "NCSAModel": string,
+  "NCSANote": string,
+  "NonLandUse": string,
+  "Note": string,
+  "OtherBusInfo": string,
+  "OtherEngineInfo": string,
+  "OtherMotorcycleInfo": string,
+  "OtherRestraintSystemInfo": string,
+  "OtherTrailerInfo": string,
+  "ParkAssist": string,
+  "PedestrianAutomaticEmergencyBraking": string,
+  "PlantCity": string,
+  "PlantCompanyName": string,
+  "PlantCountry": string,
+  "PlantState": string,
+  "PossibleValues": string,
+  "Pretensioner": string,
+  "RearAutomaticEmergencyBraking": string,
+  "RearCrossTrafficAlert": string,
+  "RearVisibilitySystem": string,
+  "SAEAutomationLevel": string,
+  "SAEAutomationLevel_to": string,
+  "SeatBeltsAll": string,
+  "SeatRows": string,
+  "Seats": string,
+  "SemiautomaticHeadlampBeamSwitching": string,
+  "Series": string,
+  "Series2": string,
+  "SteeringLocation": string,
+  "SuggestedVIN": string,
+  "TPMS": string,
+  "TopSpeedMPH": string,
+  "TrackWidth": string,
+  "TractionControl": string,
+  "TrailerBodyType": string | NTHCANotApplicable,
+  "TrailerLength": string,
+  "TrailerType": string | NTHCANotApplicable,
+  "TransmissionSpeeds": string,
+  "TransmissionStyle": string,
+  "Trim": string,
+  "Trim2": string,
+  "Turbo": string,
+  "VIN": VINShort,
+  "ValveTrainDesign": string,
+  "VehicleDescriptor": VINShort,
+  "VehicleType": string,
+  "WheelBaseLong": string,
+  "WheelBaseShort": string,
+  "WheelBaseType": string,
+  "WheelSizeFront": string,
+  "WheelSizeRear": string,
+  "WheelieMitigation": string,
+  "Wheels": string,
+  "Windows": string
+}
+
+const transformData = (data: { Results?: NTHSAResult[] } = { Results: null }): VehicleData => {
+  if (!data.Results) throw 'Wrong data'
+  const {
+    Results: [{
+      Make: make,
+      Model: model,
+      ModelYear: year,
+      BodyCabType: bodyType,
+      EngineCylinders: engineCylinders,
+      EngineConfiguration: engineConfiguration,
+      TransmissionSpeeds: transmissionSpeeds,
+      TransmissionStyle: transmissionStyle,
+      ElectrificationLevel: trimLevel,
+    }]
+  } = data;
+
+  const engineDisplacement = `${engineConfiguration}${engineCylinders ? ` ${engineCylinders}-Cylinder` : ''}`
+
+  return ({
+    make,
+    model,
+    year,
+    bodyType,
+    engineDisplacement,
+    transmissionType: `${transmissionSpeeds}-Speed ${transmissionStyle}`,
+    trimLevel,
+    productionDateRange: `${year}-*`,
+  });
+}
 
 const VinLookup = () => {
-  const [vin, setVin] = useState("");
+  const [vin, setVin] = useState(""); // 1HGBH41JXMN109186
   const [result, setResult] = useState<VehicleData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -38,21 +216,25 @@ const VinLookup = () => {
     setError("");
     setLoading(true);
     setResult(null);
-    await new Promise((r) => setTimeout(r, 1500));
-    setResult(mockDecode(vin));
+    const data = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/${vin.slice(0, 8)}*${vin.slice(-2)}?format=json`).then(r => r.ok && r.json())
+    setResult(transformData(data));
     setLoading(false);
   };
+
+  const goAway = () => {
+    document.location.href = 'https://lvt.mstarproject.com'
+  }
 
   const specs = result
     ? [
         { label: "Make", value: result.make },
         { label: "Model", value: result.model },
         { label: "Year", value: result.year },
-        { label: "Body Type", value: result.bodyType },
+        // { label: "Body Type", value: result.bodyType },
         { label: "Engine", value: result.engineDisplacement },
-        { label: "Transmission", value: result.transmissionType },
-        { label: "Trim", value: result.trimLevel },
-        { label: "Production", value: result.productionDateRange },
+        // { label: "Transmission", value: result.transmissionType },
+        // { label: "Trim", value: result.trimLevel },
+        // { label: "Production", value: result.productionDateRange },
       ]
     : [];
 
@@ -116,7 +298,7 @@ const VinLookup = () => {
               Vehicle Identified
             </h3>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {specs.map((spec) => (
               <div key={spec.label} className="space-y-1">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground">
@@ -126,7 +308,7 @@ const VinLookup = () => {
               </div>
             ))}
           </div>
-          <button className="mt-6 w-full py-3 bg-gradient-fire text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-all shadow-fire">
+          <button onClick={goAway} className="mt-6 w-full py-3 bg-gradient-fire text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-all shadow-fire">
             Browse Parts for Your {result.year} {result.make} {result.model} →
           </button>
         </motion.div>
