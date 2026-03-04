@@ -3,14 +3,14 @@ import { motion } from "framer-motion";
 import { Search, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 
 interface VehicleData {
-  make: string;
-  model: string;
-  year: string;
-  bodyType: string;
-  engineDisplacement: string;
-  transmissionType: string;
-  trimLevel: string;
-  productionDateRange: string;
+  make?: string;
+  model?: string;
+  year?: string;
+  bodyType?: string;
+  engineDisplacement?: string;
+  transmissionType?: string;
+  trimLevel?: string;
+  productionDateRange?: string;
 }
 
 type NTHCANotApplicable = "Not Applicable"
@@ -194,11 +194,11 @@ const transformData = (data: { Results?: NTHSAResult[] } = { Results: null }): V
     make,
     model,
     year,
-    bodyType,
+    bodyType: bodyType === 'Not Applicable' ? null : bodyType,
     engineDisplacement,
-    transmissionType: `${transmissionSpeeds}-Speed ${transmissionStyle}`,
+    transmissionType: transmissionSpeeds && `${transmissionSpeeds}-Speed ${transmissionStyle}`,
     trimLevel,
-    productionDateRange: `${year}-*`,
+    // productionDateRange: year && `${year}-*`,
   });
 }
 
@@ -221,8 +221,8 @@ const VinLookup = () => {
     setLoading(false);
   };
 
-  const goAway = () => {
-    document.location.href = 'https://lvt.mstarproject.com'
+  const goAway = (make, model, year) => {
+    document.location.href = `https://lvt.mstarproject.com/rubricator/c/${[make,model].filter(Boolean).join('_')}`
   }
 
   const specs = result
@@ -230,12 +230,12 @@ const VinLookup = () => {
         { label: "Make", value: result.make },
         { label: "Model", value: result.model },
         { label: "Year", value: result.year },
-        // { label: "Body Type", value: result.bodyType },
+        { label: "Body Type", value: result.bodyType },
         { label: "Engine", value: result.engineDisplacement },
-        // { label: "Transmission", value: result.transmissionType },
-        // { label: "Trim", value: result.trimLevel },
-        // { label: "Production", value: result.productionDateRange },
-      ]
+        { label: "Transmission", value: result.transmissionType },
+        { label: "Trim", value: result.trimLevel },
+        { label: "Production", value: result.productionDateRange },
+      ].filter(e => !!e.value)
     : [];
 
   return (
@@ -308,8 +308,8 @@ const VinLookup = () => {
               </div>
             ))}
           </div>
-          <button onClick={goAway} className="mt-6 w-full py-3 bg-gradient-fire text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-all shadow-fire">
-            Browse Parts for Your {result.year} {result.make} {result.model} →
+          <button onClick={() => goAway(result.make, result.model, result.year)} className="mt-6 w-full py-3 bg-gradient-fire text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-all shadow-fire">
+            Browse Parts for Your {result.make} {result.model} →
           </button>
         </motion.div>
       )}
